@@ -21,7 +21,14 @@ Ordinary harvests perform `floor((Gain + 3) / 3)` independent produce trials. Ea
 | 6–8 | 3 |
 | 9–10 | 4 |
 
-For a product with chance `p` and quantity `a` through `b`, expected output is `trials × p × (a + b) / 2`. This is a long-run average, not a guaranteed individual harvest. A crop may reset its growth stage even if every product roll fails. Clipping uses its separate product list once; it does not receive this Gain trial multiplier.
+For a product with chance `p` and quantity `a` through `b`, expected output is `trials × p × (a + b) / 2`. This is a long-run average, not a guaranteed individual harvest. A crop may reset its growth stage even if every product roll fails. Clipping uses its separate product list once; it does not receive this Gain trial multiplier. Instead, with `core.clipping_uses_gain` enabled (the default), Gain gives an empty clipping roll a second chance of `(Gain − 1) / 9`: Gain 1 keeps the plant's own chance (about 25% for vanilla flowers), Gain 10 always yields at least one item.
+
+| Gain | Vanilla flower clipping chance |
+|---|---|
+| 1 | 25% |
+| 4 | 50% |
+| 7 | 75% |
+| 10 | 100% |
 
 Croptopia's guaranteed 1–3 produce gives an average of 2 at Gain 1 and 8 at Gain 10. Mystical Agriculture's 75% roll for one essence gives an average of 0.75 and 3 respectively. Reaching Gain 9 already unlocks four trials; a 10/10 genome remains useful for reliable inheritance.
 
@@ -83,4 +90,4 @@ At Mutativity 1 with maximum 10, the raw outcomes are **27.5% +1, 45% unchanged,
 
 ## Basis of this guide
 
-Defaults refer to AgriCraft ReReloaded **4.0.20**, Minecraft **1.21.1**. Modpacks can override data and settings. [Harvest and growth](https://github.com/Vivoxti/AgriCraft-ReReloaded/blob/6d6935f09e749923566ff0de3d0c76e0da5b3c4c/common/src/main/java/com/agricraft/agricraft/common/block/entity/CropBlockEntity.java) · [Parent selection](https://github.com/Vivoxti/AgriCraft-ReReloaded/blob/6d6935f09e749923566ff0de3d0c76e0da5b3c4c/common/src/main/java/com/agricraft/agricraft/api/genetic/AgriCrossBreedEngine.java) · [Allele mutation](https://github.com/Vivoxti/AgriCraft-ReReloaded/blob/6d6935f09e749923566ff0de3d0c76e0da5b3c4c/common/src/main/java/com/agricraft/agricraft/api/genetic/AgriMutationHandler.java) · [Stat bounds](https://github.com/Vivoxti/AgriCraft-ReReloaded/blob/6d6935f09e749923566ff0de3d0c76e0da5b3c4c/common/src/main/java/com/agricraft/agricraft/api/config/StatsConfig.java).
+Defaults refer to AgriCraft ReReloaded **4.0.30**, Minecraft **1.21.1**. Modpacks can override data and settings. [Harvest and growth](https://github.com/Vivoxti/AgriCraft-ReReloaded/blob/6d6935f09e749923566ff0de3d0c76e0da5b3c4c/common/src/main/java/com/agricraft/agricraft/common/block/entity/CropBlockEntity.java) · [Parent selection](https://github.com/Vivoxti/AgriCraft-ReReloaded/blob/6d6935f09e749923566ff0de3d0c76e0da5b3c4c/common/src/main/java/com/agricraft/agricraft/api/genetic/AgriCrossBreedEngine.java) · [Allele mutation](https://github.com/Vivoxti/AgriCraft-ReReloaded/blob/6d6935f09e749923566ff0de3d0c76e0da5b3c4c/common/src/main/java/com/agricraft/agricraft/api/genetic/AgriMutationHandler.java) · [Stat bounds](https://github.com/Vivoxti/AgriCraft-ReReloaded/blob/6d6935f09e749923566ff0de3d0c76e0da5b3c4c/common/src/main/java/com/agricraft/agricraft/api/config/StatsConfig.java).
